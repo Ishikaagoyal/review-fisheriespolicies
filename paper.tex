@@ -1,0 +1,628 @@
+%\documentclass[preprint,12pt]{elsarticle}
+
+%% Use the option review to obtain double line spacing
+%% \documentclass[authoryear,preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn]{elsarticle}
+%% \documentclass[final,3p,times]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn]{elsarticle}
+%% \documentclass[final,5p,times]{elsarticle}
+
+\documentclass[final,5p,times,twocolumn]{elsarticle}
+
+
+\usepackage{amssymb}
+\usepackage{xcolor}
+%% The amsthm package provides extended theorem environments
+%% \usepackage{amsthm}
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers.
+%% \usepackage{lineno}
+
+\journal{Nuclear Physics B}
+
+\begin{document}
+
+\begin{frontmatter}
+
+%% Title, authors and addresses
+
+%% use the tnoteref command within \title for footnotes;
+%% use the tnotetext command for theassociated footnote;
+%% use the fnref command within \author or \address for footnotes;
+%% use the fntext command for theassociated footnote;
+%% use the corref command within \author for corresponding author footnotes;
+%% use the cortext command for theassociated footnote;
+%% use the ead command for the email address,
+%% and the form \ead[url] for the home page:
+%% \title{Title\tnoteref{label1}}
+%% \tnotetext[label1]{}
+%% \author{Name\corref{cor1}\fnref{label2}}
+%% \ead{email address}
+%% \ead[url]{home page}
+%% \fntext[label2]{}
+%% \cortext[cor1]{}
+%% \affiliation{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%% \fntext[label3]{}
+
+\title{A RAG model for fisheries  management in the Western and Central Pacific Ocean}
+
+%% use optional labels to link authors explicitly to addresses:
+%% \author[label1,label2]{}
+%% \affiliation[label1]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%%
+%% \affiliation[label2]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+
+\author[inst1]{Rodney Beard}
+\author[inst1]{Jiaming Yang}  %914984314@qq.com
+\author[inst1]{John Hawkins}
+
+
+%\author[inst1,inst2]{Yogendra Kumar}
+%\author[inst1]{Vishal Gupta}
+\author[inst2]{Rohitash Chandra}
+
+
+\affiliation[inst2]{organization={Department Two},%Department and Organization
+            addressline={Address Two}, 
+            city={City Two},
+            postcode={22222}, 
+            state={State Two},
+            country={Country Two}}
+
+\affiliation[inst1]{organization={Department One},%Department and Organization
+            addressline={Address One}, 
+            city={City One},
+            postcode={00000}, 
+            state={State One},
+            country={Country One}}
+\begin{abstract}
+
+%opening statement 
+
+This paper presents a retrieval-augmented generation (RAG) model for an knowedge system/group  decision support system that leverages large language models (LLMs) and the conservation management measures (CMMs) of the Western and Central Pacific Fisheries Commission (WCPFC). This study aims to build an application capable of querying the CMMs and other relevant fisheries management documents to assist fisheries managers in making
+
+informed decisions. Our solution integrates GoogleGenerativeAIEmbeddings with a FAISS vector store and employs Gemini as the LLM. We develop an efficient system that allows users to interact with and retrieve information from extensive CMM documentation, thereby enhancing accessibility and usability. The results indicate that ....
+
+
+%The code and data used in this project are openly available, facilitating reproducibility and further research.
+
+
+\end{abstract}
+
+%clarify policy vs fisheries managenement 
+  
+
+\begin{keyword}
+%% keywords here, in the form: keyword \sep keyword
+keyword one \sep keyword two
+%% PACS codes here, in the form: \PACS code \sep code
+\PACS 0000 \sep 1111
+%% MSC codes here, in the form: \MSC code \sep code
+%% or \MSC[2008] code \sep code (2000 is the default)
+\MSC 0000 \sep 1111
+\end{keyword}
+
+\end{frontmatter}
+
+%% \linenumbers
+
+%% main text
+\section{Introduction}
+\label{sec:sample1}
+
+%Data: Sunspot, Mackey-Glass and Lorenz, Bitcoin and Ethereum time series
+
+  
+
+ 
+
+%Requirements: At least one member of the group should have very strong Python programming skills and knowledge of deep learning (pyTorch). We will use Github platform and Overleaf (Latex). 
+The application of large language models (LLMs) \cite{vaswani2017attention, brown2020language} across various domains has led to significant advancements in tasks such as machine translation \cite{}, document summarization\cite{Asgari2024.09.12.24313556,Preti12024},  and information retrieval \cite{}. Recent studies have also demonstrated their potential in complex downstream tasks, including political discourse modelling \cite{chandra2021biden} and semantic analysis of culturally significant texts \cite{chandra2022semantic}. One of the most impactful applications is the development of intelligent search systems via question-answering (QA) interfaces \cite{}. Although LLMs are known to suffer from hallucinations---generating plausible but incorrect answers---this issue can be mitigated through two main strategies: model fine-tuning and retrieval-augmented generation (RAG)\cite{rag}.
+These approaches can be employed either independently or jointly to enhance the accuracy and robustness of question-answering systems\cite{balaguer2024ragvsfinetuningpipelines}. However, fine-tuning requires substantial computational resources and lacks flexibility for deployment in environments with frequently updated document corpora. This trade-off makes RAG particularly attractive for systems where document content is relatively stable over time. 
+
+Although deep 
+learning architectures such as LSTMs have proven effective for forecasting structured temporal data in domains like epidemic modeling \cite{chandra2022deep}, their application to legal or policy documents still requires task-specific adaptation. 
+
+\textcolor{red}{add something on group decision support systems here}
+
+In our setting, the searchable literature is updated infrequently---typically no more than once a year, with certain documents remaining unchanged for over four years.
+
+RAG models combine the strengths of retrieval-based and generation-based approaches to provide more accurate and contextually relevant responses \cite{pesaru2023ai,mozolevskyi2024comparative}. They have been successfully applied in various domains, including customer support, medical diagnosis, and legal document analysis. To the best of our knowledge, this is the first such application in the fisheries domain.
+
+Fisheries management and regulation broadly distingusies threee levels:
+
+\begin{itemize}
+    \item International law
+    \item Fisheries management
+    \item fisheries policy at national or sometimes subnational level   
+\end{itemize}
+
+International law matters because many fish stocks lie beyond national jurisdictions. National policies also matter because as foreseen by the law of the sea (UNCLOS Part V Exclusive Economic Zone Articles 55 - 75) while coastal states are responsible for conservation and management of living resources in the EEZ (UNCLOS article 61) and the optimal management of these resources (UNCLOS Article 62) the law of the sea also provides for the rights of other states. In addition fish stocks may be distirbuted between states and also international waters. Fisheries management is typically based on a single stock and this along with the sptail distribution of fish stocks results in the relevance of international law. 
+
+Consequently relevant documents for fisheries include the key international treaties and conventions, conservation and management measures implemented by regional fisheries management organizations which provide an agreed an negotiated framework for regulation of fisheries that goes beyond national jurisdiction, and national and sometimes subnational policies (the latter in federal states), that take the form of legislation and government regulations. 
+
+One of the key challenges in fisheries management is the difficulty in accessing and interpreting extensive regulatory documents, such as Conservation and Management Measures (CMMs) published by the Western and Central Pacific Fisheries Commission (WCPFC) \url{https://cmm.wcpfc.int/}, international legal instruments, and scientific stock assessment reports. The Second Meeting of the WCPFC (see WCPFC/Comm2/29 14 December 2005) adopted the following terminology for its decisions:
+
+\begin{itemize}
+    \item Resolutions. these are non-binding statements and recommendations addressed to members of the Commission and Cooperating non-members \url{https://cmm.wcpfc.int/}.
+    \item Conservation and management measures (CMM). these are binding decisions relating to conservation and management measures \url{https://cmm.wcpfc.int/}.
+    \item Other decisions by the commission.
+\end{itemize}
+
+
+While these documents play a critical role in supporting sustainable fishing practices, their considerable length and legal complexity pose significant challenges for stakeholders attempting to retrieve relevant information efficiently.
+
+Previous applications to natural language processing in fisheries research include \cite{song2025lora}. %more to cite 
+
+To mitigate the accessibility barriers posed by complex fisheries policy documents, this project focuses on developing a system for efficient information retrieval and querying from the WCPFC's Conservation and  CMMs.
+
+%\cite{chandra2021bayesian,chandra2022deep,chandra2021biden,chandra2022semantic}. 
+
+This study is motivated by the absence of an effective interface that enables stakeholders to obtain immediate and accurate answers to questions about fisheries governance and policy frameworks. We design and implement RAG system that integrates a semantic embedding model, a vector database, and an LLM to enable efficient and accurate information retrieval from fisheries policy documents. We evaluate the effectiveness of combining Google Generative AI Embeddings with FAISS (Facebook AI Similarity Search) and the Gemini LLM in building an expert system for querying fisheries management documents.
+
+
+
+The rest of the paper is organised as follows: Section 2 reviews the background and related work. Section 3 details the methodology, including data processing and system architecture. Section 4 presents the results and discussion. Finally, Section 5 concludes the paper and outlines future work.
+
+%Chandra R; He Y, 2021, 'Bayesian neural networks for stock price forecasting before and during COVID-19 pandemic', PLoS ONE, 16, http://dx.doi.org/10.1371/journal.pone.0253217 
+
+%Chandra R; Goyal S; Gupta R, 2021, 'Evaluation of Deep Learning Models for Multi-Step Ahead Time Series Prediction', IEEE Access, 9, pp. 83105 - 83123, http://dx.doi.org/10.1109/ACCESS.2021.3085085
+
+%Jia, Y., & Jeong, J. H. (2022). Deep learning for quantile regression under right censoring: DeepQuantreg. Computational Statistics & Data Analysis, 165, 107323.
+
+%hang, W., Quan, H., & Srinivasan, D. (2018). An improved quantile regression neural network for probabilistic load forecasting. IEEE Transactions on Smart Grid, 10(4), 4425-4434.
+
+%Koenker, R. (2017). Quantile regression: 40 years on. Annual review of economics, 9, 155-176.
+
+%Koenker, R. (2004). Quantile regression for longitudinal data. Journal of multivariate analysis, 91(1), 74-89.
+
+\section{ Background and Related Work}
+\label{sec:sample:appendix}
+
+\subsection{International law}
+
+
+
+\cite{haas2020tuna}
+
+
+\subsection{Conservation Management Measures (CMMs)}
+
+The WCPFC's CMMs (conservation management measures) are designed to ensure sustainable fishing practices in the Western and Central Pacific region. These measures are comprehensive and detailed, making it challenging for stakeholders to quickly access specific information. In addition there are other documents relevant to fisheries managers such as  UNCLOS (United Nations Convention on the Law of the Sea), the UN Fish Stocks Agreement, stock assessment reports, fisheries management development plans, national legislation and regulations, internal strategy documents, and policies and data.
+
+%\subsection{Policies - Fisheries }
+
+%https://scholar.google.com.au/scholar?hl=en&as_sdt=0%2C5&q=policy+of+fisheries&btnG=&oq=Policy+of+fisheri
+
+
+
+\subsection{FAISS Vector Store and Embedding Systems}
+% FAISS (Facebook AI Similarity Search) is a library for efficient similarity search and clustering of dense vectors. Embedding systems, such as GoogleGenerativeAIEmbeddings, convert text into dense vector representations that capture semantic information, enabling effective similarity searches.
+FAISS(Facebook AI Similarity Search) is a widely adopted open-source library developed by Meta AI for efficient similarity search and clustering of dense vectors \cite{johnson2019billion}. In modern information retrieval systems, such as Retrieval-Augmented Generation (RAG), dense vector representations---commonly known as embeddings---are fundamental for capturing the semantic meaning of text data.
+
+Embedding systems, including \texttt{GoogleGenerativeAIEmbeddings}, encode words, sentences, or even entire documents into fixed-length, high-dimensional vectors. These vectors capture semantic similarity in such a way that texts with similar meaning are mapped to nearby points in the vector space. By representing unstructured text in this manner, semantic search becomes a nearest-neighbour search problem in high-dimensional space.
+
+FAISS provides scalable and highly optimised data structures and algorithms for storing and retrieving these embeddings, supporting both exact and approximate nearest neighbour (ANN) search. This enables the rapid identification of relevant text chunks or documents from large, heterogeneous corpora---a crucial capability for expert systems handling regulatory documents, such as fisheries management measures, legal agreements, and policy reports.
+
+The integration of FAISS with advanced embedding models facilitates the construction of a powerful retrieval pipeline. For instance, when a user submits a query, it is embedded using the same model as the corpus and searched against the FAISS index to retrieve the most semantically similar text fragments. This process not only accelerates search speed but also improves the relevance and precision of the retrieved information.
+
+In our system, the combination of Google Generative AI Embeddings and FAISS underpins the core retrieval engine, enabling scalable, context-aware, and semantically robust information access for fisheries management stakeholders. The following section describes the overall system methodology and its integration with large language models for end-to-end question answering.
+
+
+
+
+
+\section{System Overview: Regulation-Aware RAG}
+\label{sec:overview}
+
+We propose a \textbf{Regulation-Aware Retrieval-Augmented Generation (RAG)} pipeline for querying fisheries governance corpora, including WCPFC Conservation and Management Measures (CMMs), UNCLOS, the UN Fish Stocks Agreement, and scientific stock assessment reports. The pipeline is designed around four requirements that are critical to regulatory question answering:
+
+\begin{enumerate}
+    \item \textbf{Enforced citation grounding:} every non-trivial claim must be supported by explicit source spans.
+    \item \textbf{Cross-document retrieval across multiple legal instruments:} retrieval must cover heterogeneous documents and jurisdictions.
+    \item \textbf{Multi-document conflict detection:} the system must flag potentially inconsistent or competing provisions.
+    \item \textbf{Temporal regulation version control:} answers must be contextualized by document effective dates and versions.
+\end{enumerate}
+
+Overall, the system consists of preprocessing and indexing, multi-stage retrieval, context construction, answer generation with enforced citation, and post-generation verification with conflict and version reasoning.
+
+\subsection{Document Ingestion with Regulation Metadata (supports Requirements 2 and 4)}
+\label{subsec:ingestion}
+
+\textbf{PDF parsing and page-level metadata.} Documents are ingested with \texttt{pypdf}, extracting text page-by-page while preserving metadata fields required for regulatory traceability and versioning, including:
+\begin{itemize}
+    \item \texttt{doc\_id} (canonical identifier), \texttt{title}, \texttt{jurisdiction/body} (e.g., WCPFC, UNCLOS)
+    \item \texttt{doc\_type} (CMM, treaty, stock assessment, guideline, etc.)
+    \item \texttt{version}, \texttt{adoption\_date}, \texttt{effective\_date} (if available)
+    \item \texttt{page\_number}, \texttt{section\_heading} (when detectable)
+\end{itemize}
+
+\textbf{Chunking strategy.} We segment extracted text using LangChain's \texttt{RecursiveCharacterTextSplitter} with a chunk size of 1{,}800 characters and an overlap of 250 characters. This produces semantically coherent chunks while retaining a deterministic mapping to \texttt{(doc\_id, version, page)} for downstream citation, temporal filtering, and auditability.
+
+\subsection{Multi-Regulation Cross-Document Retrieval (Requirement 2)}
+\label{subsec:retrieval}
+
+\subsubsection{Unified Indexing Across Heterogeneous Instruments}
+\label{subsubsec:unified_index}
+
+Each chunk is embedded using \texttt{text-embedding-004} and indexed in FAISS. Unlike single-document QA, our index is \textbf{multi-corpus}: all instruments share one retrieval space, while each chunk retains its regulatory metadata to enable cross-instrument retrieval and time-aware filtering.
+
+\subsubsection{Query Expansion for Regulatory Language Variants}
+\label{subsubsec:query_expansion}
+
+Policy questions often contain synonyms and paraphrases (e.g., ``vessel'', ``carrier'', ``fishing craft''). We expand the query using a curated fisheries/legal synonym dictionary to improve recall across instruments. Up to three query variants are issued in parallel, then merged and deduplicated by content hash to form a unified candidate pool.
+
+\subsubsection{Diversity-Aware Retrieval Across Sources (MMR)}
+\label{subsubsec:mmr}
+
+To prevent redundant passages from the same instrument dominating the results, we apply Maximal Marginal Relevance (MMR) with $\lambda=0.2$ to encourage \textbf{cross-document diversity}. This is particularly important in fisheries governance, where relevant obligations may be distributed across multiple legal layers (e.g., treaty-level obligations versus commission measures or implementation guidance).
+
+\subsubsection{Cross-Encoder Re-ranking with Document-Balancing}
+\label{subsubsec:rerank}
+
+We re-rank MMR-selected candidates using \texttt{cross-encoder/ms-marco-MiniLM-L-6-v2}. To mitigate over-dominance by a single instrument, we optionally apply a \textbf{document-balancing constraint} (a soft cap per document source) to ensure the final context includes evidence from multiple instruments when the query scope indicates multi-regulation applicability.
+
+\subsection{Enforced Citation Grounding (Requirement 1)}
+\label{subsec:citation}
+
+\textcolor{red}{expand this section or convert subsections to an itemized list}
+
+
+\subsubsection{Source-Tagged Context Packaging}
+\label{subsubsec:source_tagging}
+
+All retrieved chunks are packaged with stable, machine-parseable identifiers:
+\begin{center}
+\texttt{[S\{i\} | doc\_id:VERSION | title | p.X | effective\_date]}
+\end{center}
+This enables precise citation in the generated answer and supports post-hoc auditing and verification.
+
+\subsubsection{Prompt Constraint: ``No Citation, No Claim''}
+\label{subsubsec:no_citation_no_claim}
+
+We impose a strict grounding policy during generation:
+\begin{itemize}
+    \item The model may only use the provided context.
+    \item Any factual or normative statement must include at least one citation tag \texttt{[Sx]}.
+    \item If the context is insufficient, the model must answer ``I don't know'' and state what information is missing.
+\end{itemize}
+
+\subsubsection{Post-Generation Citation Verifier}
+\label{subsubsec:citation_verifier}
+
+To prevent superficial citations (e.g., citing unrelated chunks), we apply a lightweight verification step:
+\begin{enumerate}
+    \item Extract sentence-level claims and their cited sources.
+    \item Check lexical/semantic overlap between each claim and the cited chunk spans.
+    \item If a claim fails verification, the system either (a) requests regeneration with stricter constraints, or (b) downgrades confidence and explicitly warns the user.
+\end{enumerate}
+
+\subsection{Multi-Document Conflict Detection (Requirement 3)}
+\label{subsec:conflict}
+
+Regulatory corpora frequently contain \textbf{apparent conflicts} due to differing scopes, exceptions, or temporal updates (e.g., a later CMM superseding earlier guidance, or treaty obligations being broader than commission measures). We implement conflict detection as a \textbf{post-retrieval and post-generation} step.
+
+\subsubsection{Conflict Candidate Mining}
+\label{subsubsec:conflict_mining}
+
+From the final retrieved set, we group chunks by:
+\begin{itemize}
+    \item obligation type (e.g., must/prohibit/reporting/limits),
+    \item target entity (vessel type, gear, area, species),
+    \item condition qualifiers (time, area, exemptions).
+\end{itemize}
+We then search for \textbf{contradictory modality patterns} (e.g., \emph{must} vs.\ \emph{must not}, inconsistent numeric limits, or conflicting reporting deadlines).
+
+\subsubsection{Pairwise Contradiction Scoring}
+\label{subsubsec:contradiction_scoring}
+
+For high-risk candidate pairs, we apply one of the following:
+\begin{itemize}
+    \item an NLI-style contradiction classifier (optional), or
+    \item a prompt-based structured comparison (``Do these provisions conflict? If yes, why?'') constrained to cite both sides \texttt{[Sx][Sy]}.
+\end{itemize}
+
+\subsubsection{Output Contract for Conflicts}
+\label{subsubsec:conflict_output}
+
+If conflicts are detected, the answer must include:
+\begin{itemize}
+    \item a \textbf{Conflict Notice} section,
+    \item the conflicting excerpts with citations,
+    \item a \textbf{Resolution Heuristic} (e.g., ``later effective date prevails'', ``more specific measure applies'', ``instrument hierarchy''),
+    \item and if unresolved, an explicit uncertainty statement rather than speculative resolution.
+\end{itemize}
+
+\subsection{Temporal Regulation Version Control (Requirement 4)}
+\label{subsec:temporal}
+
+\subsubsection{Versioned Document Representation}
+\label{subsubsec:versioned_representation}
+
+Each instrument may appear in multiple versions (e.g., periodic CMM updates). We represent each chunk with version metadata:
+\begin{center}
+\texttt{(doc\_id, version\_id, adoption\_date, effective\_date, expiry\_date)}
+\end{center}
+When effective dates are missing, we fall back to document filenames or repository timestamps and label version certainty accordingly.
+
+\subsubsection{Time-Aware Retrieval Filters}
+\label{subsubsec:time_aware_filters}
+
+If the user provides a time reference (explicit year, ``current'', ``as of 2022''), we apply temporal constraints:
+\begin{itemize}
+    \item \textbf{As-of retrieval:} only consider chunks effective at time $T$.
+    \item \textbf{Diff retrieval:} retrieve versions around $T$ to explain changes and provide provenance.
+\end{itemize}
+
+\subsubsection{Answering with Temporal Guarantees}
+\label{subsubsec:temporal_guarantees}
+
+The generated response includes:
+\begin{itemize}
+    \item an \textbf{``As of DATE''} header,
+    \item citations tied to the effective version,
+    \item and, when applicable, a \textbf{Change Log} summarizing changes across versions with citations.
+\end{itemize}
+
+\subsection{Token-Aware Context Construction (supports Requirements 1--4)}
+\label{subsec:token_budget}
+
+We construct LLM context using token budgeting with \texttt{tiktoken} (\texttt{cl100k\_base} as an approximation). We reserve tokens for:
+\begin{itemize}
+    \item system instruction (citation rules and conflict/version policies),
+    \item conversation history (limited),
+    \item retrieved chunks (largest share).
+\end{itemize}
+
+Chunks are prioritized by a composite score combining:
+\begin{center}
+\textit{relevance + cross-document diversity + temporal match + conflict-risk coverage.}
+\end{center}
+
+This ensures that, under context limits, the system retains sufficient evidence for correct citation, cross-document coverage, conflict detection, and version awareness.
+
+%%% modified in 2026 
+% =========================
+%Methodology /temporary version_March 4/
+% =========================
+% Method Section (Overleaf)
+% =========================
+
+\section{Methodology}
+\label{sec:method}
+\subsection{Fisheries Management Document Corpus}
+
+The data used in this study consists of fisheries management and policy documents collected from multiple regulatory and governance sources. These documents primarily include WCPFC Conservation and Management Measures (CMMs), together with other relevant fisheries management materials such as international legal instruments, scientific assessment reports, and related policy documents.
+
+Unlike structured datasets, the corpus in this study is largely unstructured text data. It contains long-form regulatory and policy documents from heterogeneous sources, with substantial variation in writing style, scope, and legal function. In addition, these documents are not static: fisheries policies and management measures may be revised over time, which makes the corpus inherently version-sensitive and subject to periodic updates.
+
+Within the proposed framework, these documents are first uploaded in PDF format and treated as the knowledge source for retrieval-augmented question answering. They are then parsed page by page to preserve source and page-level metadata, segmented into semantically coherent text chunks, converted into embedding vectors, and indexed in FAISS for efficient semantic retrieval. This document-processing pipeline enables the system to transform raw fisheries policy documents into a searchable knowledge base for downstream question answering.
+
+%%% need to further discuession
+\subsection{Corpus Processing and Chunking Pipeline}
+
+The corpus used in this study consists of fisheries management and policy documents collected from multiple sources. These documents primarily include WCPFC Conservation and Management Measures (CMMs), together with other relevant fisheries governance materials such as legal instruments, stock assessment reports, and supporting regulatory documents. Unlike structured datasets, this corpus is composed of unstructured and heterogeneous text sources that may be revised over time as policies and regulations change.
+
+To convert these raw documents into a searchable knowledge base, we develop a corpus processing and chunking pipeline. The uploaded PDF files are first parsed using \texttt{pypdf}, which extracts text on a page-by-page basis while preserving basic metadata such as source file name and page number. This metadata is important for traceability, as it allows retrieved evidence to be linked back to its original document location.
+
+After text extraction, the documents are segmented into smaller text chunks using \texttt{RecursiveCharacterTextSplitter}. In our implementation, the chunk size is set to 1800 characters with an overlap of 250 characters. This chunking strategy helps preserve semantic continuity while ensuring that each text segment remains suitable for retrieval. The resulting chunks are then converted into dense vector representations using \texttt{GoogleGenerativeAIEmbeddings} with the \texttt{gemini-embedding-001} model, and these embeddings are stored in a FAISS vector index for efficient semantic search.
+
+\subsection{Query Processing and Retrieval Pipeline}
+
+We develop a retrieval-oriented question answering pipeline to support accurate access to fisheries policy information. Instead of relying solely on the internal knowledge of the large language model, the system first retrieves relevant evidence from the indexed document corpus and then generates responses grounded in the retrieved content. This design is particularly important for fisheries policy applications, where answers must be precise, context-aware, and traceable to source documents.
+
+When a user submits a query, the system first applies query enhancement to improve retrieval recall. This includes simple rule-based query expansion for fisheries-related terminology and selected synonym variations. The expanded query variants are then used to retrieve candidate chunks from the FAISS index. To improve diversity across retrieved evidence, the system applies Maximal Marginal Relevance (MMR), which reduces redundancy among the selected passages.
+
+After the initial retrieval stage, the candidate chunks are further re-ranked using a cross-encoder model to improve precision. The final retrieved chunks are then assembled into a structured context with source tags such as document name and page number. This context is passed to the Gemini model, which is prompted to answer using only the retrieved evidence, provide concise responses, and cite source markers where appropriate. If the retrieved context does not contain sufficient information, the system is instructed to return ``I don't know'' rather than generate unsupported claims.
+
+\subsection{Feedback Collection and Adaptive Optimization}
+
+To support iterative system improvement, we incorporate a feedback collection and adaptive optimization pipeline. After each generated response, users may provide simple feedback through rating or thumbs-up/thumbs-down interactions. This feedback is stored together with the associated question, answer, retrieved sources, and timestamp information.
+
+The collected feedback is used to analyze the overall performance of the system over time. In particular, the system tracks aggregate indicators such as positive feedback rate and average rating. These statistics are then used to adjust selected retrieval and generation parameters, including the number of retrieved document chunks, the MMR diversity coefficient, the response temperature, and the maximum context length.
+
+This feedback-driven mechanism allows the system to move beyond a fixed static configuration. Instead, it supports gradual parameter adaptation based on observed user satisfaction, thereby improving the practical usability of the fisheries policy question answering system over repeated use.
+
+\subsection{Authentication and Role-Based Access Control}
+\label{subsec:auth}
+
+To support secure multi-user deployment in fisheries management environments, the system incorporates an authentication layer with role-based access control (RBAC). This mechanism restricts access to the application and differentiates the interface and privileges available to each user based on their assigned role.
+
+\subsubsection{Credential Management via \texttt{credentials.json}}
+
+Before using the system, a deployment administrator must create a \texttt{credentials.json} file that defines all authorized user accounts. This file follows a structured JSON format with a top-level \texttt{"users"} object mapping each username to its password and assigned role:
+
+\begin{verbatim}
+{
+  "users": {
+    "demo": {
+      "password": "demo123",
+      "role": "user"
+    },
+    "admin": {
+      "password": "secret",
+      "role": "admin"
+    }
+  }
+}
+\end{verbatim}
+
+Each entry in the \texttt{"users"} object specifies a unique username as the key, with a nested object containing the \texttt{"password"} field for authentication and the \texttt{"role"} field to assign the user's access level (\texttt{"admin"} or \texttt{"user"}). This file must be created prior to launching the application and placed in the application's working directory. New accounts can be added by appending entries to the \texttt{"users"} object, and existing accounts can be modified or removed by editing the file directly.
+
+As an alternative for containerized or cloud deployments, the system also supports credential provisioning via environment variables. An \texttt{APP\_USERS} environment variable can store the same JSON mapping, or individual \texttt{APP\_USERNAME}, \texttt{APP\_PASSWORD}, and \texttt{APP\_ROLE} variables can define a single default account as a fallback.
+
+\subsubsection{Login Workflow and Session Management}
+
+The application enforces authentication through a login gate that intercepts all unauthenticated requests before the main interface is rendered. The login workflow proceeds as follows:
+
+\begin{enumerate}
+    \item Upon accessing the application, unauthenticated users are presented with a dedicated login screen requesting a username and password.
+    \item The submitted credentials are validated against the loaded credential store. If authentication succeeds, the user's identity and role are stored in the Streamlit session state (\texttt{st.session\_state["auth"]}), and the application reruns to render the main interface.
+    \item If authentication fails, an error message is displayed and the login screen is retained.
+    \item Authenticated users may log out at any time via a sidebar button, which clears the session state and returns the user to the login screen.
+\end{enumerate}
+
+This session-based approach ensures that authentication persists across page interactions within a single browser session without requiring repeated logins.
+
+\subsubsection{Role-Based Interface Differentiation}
+
+The system defines two primary roles---\textbf{administrator} and \textbf{regular user}---each associated with a distinct set of interface capabilities:
+
+\begin{itemize}
+    \item \textbf{Administrator interface:} Users assigned the \texttt{admin} role have access to the full set of system features, including:
+    \begin{itemize}
+        \item Uploading and processing new PDF document corpora into the FAISS vector index.
+        \item Viewing and managing feedback statistics and system parameter configurations (e.g., retrieval count, temperature, chunk size).
+        \item Accessing diagnostic information such as retrieval timing, token usage, and index metadata.
+        \item Managing the document index (rebuilding, clearing cached indices).
+    \end{itemize}
+    
+    \item \textbf{Regular user interface:} Users assigned the \texttt{user} role are presented with a streamlined interface focused on the core question-answering functionality:
+    \begin{itemize}
+        \item Querying the pre-built document index with natural language questions.
+        \item Viewing generated answers with source citations and timing information.
+        \item Providing feedback on answer quality (thumbs up/down).
+        \item Accessing conversation history within their session.
+    \end{itemize}
+\end{itemize}
+
+The role of the currently authenticated user is displayed in the application sidebar alongside the username, providing transparency about the active access level. In a final production deployment, the feedback mechanism may be removed from the regular user interface to simplify the end-user experience, while retaining it in the administrator interface for ongoing system evaluation.
+
+\subsubsection{Security Considerations}
+
+The current authentication implementation is designed as a lightweight access control layer suitable for internal or prototype deployments. Credentials are stored as plaintext in the \texttt{credentials.json} file without cryptographic hashing. For production deployments handling sensitive fisheries governance data, we recommend replacing this layer with enterprise-grade authentication mechanisms such as OAuth2, single sign-on (SSO), or reverse-proxy authentication, combined with HTTPS transport encryption and secure credential storage (e.g., secrets management services).
+
+\subsection{Deployment Architecture}
+\label{subsec:deployment}
+
+The system is designed to support two deployment configurations that address different stages of the development and release lifecycle.
+
+\subsubsection{Production Mode with Hardwired Core Documents}
+
+In a production deployment, the core regulatory documents---such as the WCPFC CMMs, UNCLOS, and the UN Fish Stocks Agreement---are pre-loaded from a designated local directory rather than uploaded through the web interface by end users. The application accepts a command-line argument specifying the path to a document directory. On startup, it automatically loads all PDF files from this directory and builds the FAISS vector index. This approach offers several advantages:
+
+\begin{itemize}
+    \item The core document corpus is compiled and curated by administrators, ensuring consistency and completeness of the knowledge base across all user sessions.
+    \item Users are not required to locate and upload regulatory documents themselves, which reduces friction and potential errors.
+    \item The document set can be updated by modifying the contents of the designated directory and redeploying the application. Since the fisheries management corpus grows slowly---typically with only a few new CMMs adopted per year---rebuilding the vector index at each deployment is not a practical bottleneck.
+    \item Users may still optionally upload supplementary documents (e.g., national legislation, internal reports) through the interface to extend the searchable knowledge base for their session.
+\end{itemize}
+
+\subsubsection{Test and Development Mode}
+
+In the test and development configuration, the system operates as in the current prototype: all documents are uploaded interactively through the Streamlit interface, processed on demand, and indexed into FAISS during the session. This mode is intended for internal testing, parameter tuning, and evaluation by the development team, and it provides full access to all system features including feedback collection, parameter adjustment, and diagnostic outputs.
+
+\subsubsection{Web Hosting}
+
+For broader stakeholder access, the system is designed to be hosted as a web application using platforms such as Streamlit Cloud or GitHub-based deployment services. The production deployment mode with pre-loaded documents is particularly suited to web hosting, as it ensures that the core knowledge base is immediately available to all users without requiring individual document uploads.
+
+\subsection{Optimization Methodology} 
+% this one just a  temporary version
+
+The system architecture includes several optimizations to improve performance, response times, and scalability. These improvements involve general performance enhancements, faster responses, and efficient handling of file monitoring and API calls.
+
+The main optimization we conducted was to adjust the temperature and to improve data loaded. One issue is that the system is only querying one document at a time. We need a solution that allows comparison across documents.
+
+
+
+\section{Results}
+In this section, we present the outcomes of implementing the retrieval-augmented generation system for querying the WCPFC conservation management measures (CMMs) using our developed application. The performance of the system was evaluated based on its ability to provide accurate and relevant answers to various queries related to fisheries management policies.
+\subsection{Query Accuracy and Relevance}
+The system was tested with multiple queries extracted from the WCPFC CMMs. Our initial tests indicated that the system was capable of generating relevant answers to most questions. The effectiveness of the system was evaluated by varying several parameters, including the prompt template, chunk size, and chunk overlap, temperature.
+\subsection{Effect of Prompt Template}
+One of the key findings was the significant impact of the prompt template on the system's responses. When the prompt template was modified, the quality and relevance of the answers varied considerably. The original prompt template used was designed to understand the given question and retrieve its answer from the provided context, with a focus on detailed and descriptive responses. Modifications to this template resulted in changes in the specificity and clarity of the generated answers, highlighting the importance of carefully designing the prompt for optimal performance.
+
+An example prompt and answer is seen below
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1.0\linewidth]{figs/prompt1.png}
+    \caption{Exxample Prompt}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\subsection{Chunk Size and Overlap}
+Another critical factor influencing the system's performance was the size of the text chunks and the degree of overlap between them. We experimented with different chunk sizes and overlaps to identify the optimal configuration. Our experiments showed that a chunk size of 10,000 characters with an overlap of 1,000 characters provided the best results. This configuration allowed the system to maintain sufficient context while processing the text, leading to more accurate and coherent answers.
+
+\subsection{System Performance}
+Overall, the system demonstrated robust performance in retrieving and generating answers from the WCPFC CMMs. The integration of GoogleGenerativeAIEmbeddings with the FAISS vector store and the Gemini model proved to be effective for this task. The system's ability to handle large and complex policy documents and provide accurate responses significantly enhances the accessibility and usability of the WCPFC CMMs for stakeholders.
+
+Some preliminary observations:
+
+\begin{itemize}
+\item  Queries work well. Initially the temperature was set too low, increasing it improved the response considerably.
+\item  Documents are persistent in FAISS cache between sessions, you don't need to keep uploading them each time. Re-booting clears the cache.
+\item There is an option to clear the cache (three dots at top right) of the screen
+\item The upload screen can be minimized
+\end{itemize} 
+
+\subsection{ Limitations}
+Despite the promising results, there are limitations to our approach. The system's performance is heavily dependent on the quality of the input documents and the design of the prompt template. Additionally, while the chosen chunk size and overlap were found to be optimal in our tests, different documents or types of queries might require further tuning of these parameters. 
+
+Some issues we encountered in testing are that documents are queried one at a time, so there needs to be a means of comparing across documents there are a few ways to do this. One way people are doing it is with agents.
+
+
+%- Reasoning what we were trying to do with reasoning can be done more simply, basically the latest Gemini pro-exploration model has reasoning built-in probably reinforcement learning based, it might still be worth exploring a neurosymbolic approach, at the time we started that was flavour of the month, but thing smove so quickly other ways are probably simpler, so just swap out the model (this has financial implications)
+
+%Token limits. we are calling the free version of gemini-1.5 pro. I hit the rate limit this morning. This is tied to the api key account. So if we find people want to use this will need to tell them they may want to upgrade that and that it will cost money.
+
+
+Future work should explore these aspects in greater detail to improve the system's adaptability and robustness. 
+
+\section{Discussion}
+
+\section{Future work}
+
+\subsubsection{One: General Performance Improvements}
+
+\begin{itemize}
+    \item \textbf{Lazy Loading}: Initialize PyReason and Google API clients only when needed, reducing initial loading time.
+    \item \textbf{Reduce Repeated Work}: Use \texttt{st.session\_state} to store processed PDFs and avoid re-reading or re-processing the same files.
+    \item \textbf{Cache Results}: Cache time-consuming tasks like PDF text extraction using \texttt{@st.cache\_resource} and \texttt{@st.cache\_data}.
+    \item \textbf{Efficient Module Initialization}: Load modules only when necessary to save resources and improve startup time.
+\end{itemize}
+
+These optimizations streamline the system's processing by minimizing unnecessary computations, enhancing caching mechanisms, and improving resource management.
+
+\section{Conclusion}
+This study presents a retrieval-augmented generation system for querying the WCPFC conservation management measures. The integration of advanced embedding systems with an efficient vector store and a powerful language model enables the system to provide relevant and accurate answers to complex policy queries. Our findings underscore the importance of prompt design and parameter tuning in achieving optimal system performance. The code and data used in this project are openly available, promoting reproducibility and encouraging further research in this area. Future work will focus on enhancing the system's adaptability and exploring its application to other domains requiring efficient information retrieval from extensive documents.
+
+\cite{lewis2020retrieval}
+\cite{brown2020language}
+\cite{johnson2019billion}
+
+\section{Acknowledgments}
+The authors thank Vishal Gupta and Yogendra Meena for their work creating the original RAG application prototype.
+
+\nocite{*}
+\bibliographystyle{elsarticle-num} 
+\bibliography{cas-refs}
+
+% \end{thebibliography}
+\end{document}
+
+\endinput
+%%
+%% End of file `elsarticle-template-num.tex'.
